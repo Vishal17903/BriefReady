@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>BriefReady: don't build a guess</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>BriefReady</h1>
+      <p>
+        Paste a client's request. See what is agreed, what is vague and what to
+        ask. Don't build a guess.
+      </p>
+    </header>
+    <main>
+      <label for="req">Client request (English)</label>
+      <textarea
+        id="req"
+        rows="6"
+        placeholder="Hi, I need a modern website for my bakery soon..."
+      ></textarea>
+      <p>
+        <button id="go">Make draft brief</button>
+        <button id="sample" class="alt">Try a sample</button>
+        <span id="msg" role="status"></span>
+      </p>
+      <p class="note">
+        Your text stays in this browser. Nothing is sent or saved, so refreshing
+        clears it. This is a draft: check every label.
+      </p>
+      <div id="out" hidden>
+        <div id="meter" aria-live="polite">
+          <span id="count"></span>
+          <div id="track"><div id="fill"></div></div>
+        </div>
+        <section>
+          <h2>Original request</h2>
+          <blockquote id="orig"></blockquote>
+        </section>
+        <section>
+          <h2>Draft brief</h2>
+          <div id="brief"></div>
+          <button id="add" class="alt">Add a line</button>
+        </section>
+        <section>
+          <h2>Questions for the client</h2>
+          <p class="note">Record only what the client actually answers.</p>
+          <ol id="qs"></ol>
+          <button id="copyQ">Copy questions</button>
+        </section>
+        <section>
+          <h2>Deliverables checklist</h2>
+          <ul id="check"></ul>
+          <button id="copyB">Copy brief and checklist</button>
+        </section>
+      </div>
+    </main>
+    <script src="logic.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
